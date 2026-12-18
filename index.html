@@ -641,6 +641,8 @@ h2{line-height:1.16}
 .deal-free{margin-top:12px;font-weight:700;font-size:.92rem}
 .deal-btns{display:flex;justify-content:center;gap:10px;margin-top:8px}
 .deal-btns .deal-try{margin:0}
+#hero-free{display:none}
+#hero-free.show{display:inline-block}
 </style>
 </head>
 <body>
@@ -657,7 +659,7 @@ h2{line-height:1.16}
   <symbol id="ic-shield" viewBox="0 0 48 48"><path d="M24 3l18 6v13c0 11-7.5 19-18 23C13.500 41 6 33 6 22V9z" fill="#fff"/><path d="M24 9l12.500 4.2V22c0 7.500-5 13.500-12.500 17C16.500 35.500 11.500 29.500 11.500 22v-8.800z" fill="#FFD36B"/><path d="M17 23l5 5 10-10.500" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
 </svg>
 <div class="paper" aria-hidden="true"></div>
-<canvas id="bg" aria-hidden="true"></canvas>
+
 
 <header class="top">
   <div class="wrap bar">
@@ -1338,7 +1340,7 @@ function chLi(n,c){
     ts.setAttribute("aria-selected",k==="s"); tp.setAttribute("aria-selected",k==="p");
     [h,l,f].forEach(function(e){e.style.opacity=0});
     setTimeout(function(){
-      h.innerHTML=COPY[k].h; l.textContent=COPY[k].l; f.innerHTML=COPY[k].f;
+      h.innerHTML=COPY[k].h; f.classList.toggle("show",k==="p"); l.textContent=COPY[k].l; f.innerHTML=COPY[k].f;
       [h,l,f].forEach(function(e){e.style.opacity=1});
     },reduce?0:170);
   }
@@ -1685,44 +1687,6 @@ var WORDS = [
   else run();
 })();
 
-/* ---------- Background: figures drifting up like a ledger being written ---------- */
-(function(){
-  var c=$("#bg"), ctx=c.getContext("2d"), W=0,H=0,dpr=1,ink="#2F3320",acc="#3F6F9A",P=[];
-  var G=["Dr","Cr","Rs","=","+","%","Σ","1,250","5,000","12,000","0.00","Assets","Equity","Debit","Credit","Cash","Net","Total","Σ","7,500","3,200"];
-  function colors(){var s=getComputedStyle(document.documentElement);ink=s.getPropertyValue("--ink").trim()||ink;acc=s.getPropertyValue("--accent").trim()||acc}
-  function make(y){
-    var big=W>700&&Math.random()<.12;
-    return {x:Math.random()*W,y:y!==undefined?y:H+20,s:big?30+Math.random()*26:13+Math.random()*10,
-      v:.12+Math.random()*.32,a:big?.04:.035+Math.random()*.035,t:G[(Math.random()*G.length)|0],h:Math.random()<.22,w:Math.random()*6}
-  }
-  function size(){
-    dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
-    c.width=W*dpr; c.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=W<700?10:Math.max(16,Math.min(46,Math.round(W*H/26000)));
-    P=[]; for(var i=0;i<n;i++)P.push(make(Math.random()*H));
-    draw(0);
-  }
-  function draw(step){
-    ctx.clearRect(0,0,W,H);
-    ctx.textBaseline="alphabetic";
-    for(var i=0;i<P.length;i++){
-      var p=P[i];
-      p.y-=p.v*step; p.w+=.01*step;
-      if(p.y<-60){P[i]=p=make()}
-      ctx.globalAlpha=p.a; ctx.fillStyle=p.h?acc:ink;
-      ctx.font="800 "+p.s+"px Figtree, system-ui, sans-serif";
-      ctx.fillText(p.t,p.x+Math.sin(p.w)*6,p.y);
-    }
-    ctx.globalAlpha=1;
-  }
-  colors(); size();
-  window.addEventListener("resize",function(){size()});
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){colors();draw(0)});
-  if(!reduce){
-    var last=0;
-    (function loop(t){ var dt=Math.min(2,(t-last)/16.7||1); last=t; draw(dt); requestAnimationFrame(loop) })(0);
-  }
-})();
 </script>
 </body>
 </html>
