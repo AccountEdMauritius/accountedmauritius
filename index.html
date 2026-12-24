@@ -643,6 +643,15 @@ h2{line-height:1.16}
 .deal-btns .deal-try{margin:0}
 #hero-free{display:none}
 #hero-free.show{display:inline-block}
+/* ---- student reviews ---- */
+.reviews .sub{text-align:center;color:var(--muted);margin:10px 0 28px}
+.reviews .cloud-title{display:block;text-align:center;margin-inline:auto}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:stretch}
+.rv{display:flex;flex-direction:column;gap:18px;margin:0}
+.rv blockquote{margin:0;font-size:1.04rem;line-height:1.6}
+.rv blockquote p{color:var(--ink,inherit);font-size:inherit}
+.rv blockquote p+p{margin-top:12px}
+.rv figcaption{margin-top:auto;color:var(--muted);font-size:.88rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -927,6 +936,32 @@ h2{line-height:1.16}
           <li>Yours to keep for life</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">
+    <h2 class="cloud-title" id="reviews-h">What people say.</h2>
+    <p class="sub">Shared on the AccountEd Mauritius Facebook page.</p>
+    <div class="rv-grid">
+      <figure class="card rv">
+        <blockquote><p>I really like the recording as I can learn everywhere at any time. Mr Hassan gives clear explanation. Also the visuals are outstanding, making me understand accounting in a much simpler form.</p></blockquote>
+        <figcaption>Facebook recommendation</figcaption>
+      </figure>
+      <figure class="card rv">
+        <blockquote><p>Assets = Liabilities + Equity</p><p>Some things in life cannot be measured on a balance sheet, yet their value is immeasurable.</p><p>My sincere appreciation to Hassan Mustan for his outstanding guidance in Financial Accounting. An investment whose returns extend far beyond the classroom.</p></blockquote>
+        <figcaption>Facebook comment</figcaption>
+      </figure>
+      <figure class="card rv">
+        <blockquote><p>Highly recommended! Hassan is the best!! 💯</p></blockquote>
+        <figcaption>Facebook recommendation</figcaption>
+      </figure>
+      <figure class="card rv">
+        <blockquote><p>Hassan is the best I know personally. I would strongly recommend him.</p></blockquote>
+        <figcaption>Facebook comment</figcaption>
+      </figure>
     </div>
   </div>
 </section>
